@@ -7,15 +7,17 @@ import {
   CircleDollarSign,
   ClipboardList,
   CreditCard,
+  Loader2,
   Package,
   ReceiptText,
   Search,
   ShoppingCart,
+  Trash2,
   TrendingUp
 } from 'lucide-react'
 import Layout from '@renderer/components/common/layout'
 import { Badge } from '@renderer/components/ui/badge'
-import { buttonVariants } from '@renderer/components/ui/button'
+import { Button, buttonVariants } from '@renderer/components/ui/button'
 import {
   Card,
   CardContent,
@@ -23,6 +25,14 @@ import {
   CardHeader,
   CardTitle
 } from '@renderer/components/ui/card'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from '@renderer/components/ui/dialog'
 import { Input } from '@renderer/components/ui/input'
 import { Separator } from '@renderer/components/ui/separator'
 import {
@@ -72,6 +82,10 @@ type SalesStats = {
   cardRevenue: number
 }
 
+type DeleteTarget =
+  | { type: 'order'; orderId: string; label: string }
+  | { type: 'movement'; orderId: string; movementId: string; label: string }
+
 const PAGE_SIZE = 20
 const emptyStats: SalesStats = {
   totalRevenue: 0,
@@ -110,6 +124,9 @@ export default function Sales(): JSX.Element {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [movements, setMovements] = useState<Movement[] | null>(null)
   const [stats, setStats] = useState<SalesStats>(emptyStats)
+  const [reloadKey, setReloadKey] = useState(0)
+  const [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     document.title = 'BizInvento - Ventas'
@@ -120,7 +137,7 @@ export default function Sales(): JSX.Element {
       .invoke('sales:stats')
       .then((data: SalesStats) => setStats(data))
       .catch((error: Error) => toast.error(error.message))
-  }, [])
+  }, [reloadKey])
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -152,7 +169,7 @@ export default function Sales(): JSX.Element {
     return () => {
       cancelled = true
     }
-  }, [page, debouncedSearch])
+  }, [page, debouncedSearch, reloadKey])
 
   useEffect(() => {
     if (!selectedId) return
@@ -169,7 +186,7 @@ export default function Sales(): JSX.Element {
     return () => {
       cancelled = true
     }
-  }, [selectedId])
+  }, [selectedId, reloadKey])
 
   const selectedOrder = orders.results.find((order) => order.id === selectedId) ?? null
   const totalPages = Math.max(1, Math.ceil(orders.totalItems / PAGE_SIZE))
@@ -186,6 +203,60 @@ export default function Sales(): JSX.Element {
   const changePage = (next: number): void => {
     setLoadingOrders(true)
     setPage(next)
+  }
+
+  const refresh = (): void => {
+    setLoadingOrders(true)
+    setReloadKey((current) => current + 1)
+  }
+
+  const requestDeleteOrder = (): void => {
+    if (!selectedOrder) return
+    setDeleteTarget({
+      type: 'order',
+      orderId: selectedOrder.id,
+      label: shortId(selectedOrder.id)
+    })
+  }
+
+  const requestDeleteMovement = (movement: Movement): void => {
+    if (!selectedOrder) return
+    setDeleteTarget({
+      type: 'movement',
+      orderId: selectedOrder.id,
+      movementId: movement.id,
+      label: movement.productName
+    })
+  }
+
+  const confirmDelete = async (): Promise<void> => {
+    if (!deleteTarget || deleting) return
+
+    setDeleting(true)
+    try {
+      if (deleteTarget.type === 'order') {
+        await window.electron.ipcRenderer.invoke('sales:delete-order', {
+          orderId: deleteTarget.orderId
+        })
+        setSelectedId(null)
+        setMovements(null)
+        toast.success('Orden eliminada correctamente')
+      } else {
+        await window.electron.ipcRenderer.invoke('sales:delete-movement', {
+          orderId: deleteTarget.orderId,
+          movementId: deleteTarget.movementId
+        })
+        setMovements(null)
+        toast.success('Movimiento eliminado correctamente')
+      }
+
+      setDeleteTarget(null)
+      refresh()
+    } catch (error) {
+      toast.error((error as Error).message)
+    } finally {
+      setDeleting(false)
+    }
   }
 
   return (
@@ -401,9 +472,20 @@ export default function Sales(): JSX.Element {
                   </CardDescription>
                 </div>
                 {selectedOrder && (
-                  <Badge variant="outline" className="shrink-0 tabular-nums">
-                    {formatMoneyExact(selectedOrder.totalPrice)}
-                  </Badge>
+                  <div className="flex shrink-0 flex-col items-end gap-2 sm:flex-row sm:items-center">
+                    <Badge variant="outline" className="tabular-nums">
+                      {formatMoneyExact(selectedOrder.totalPrice)}
+                    </Badge>
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={requestDeleteOrder}
+                      disabled={deleting}
+                    >
+                      <Trash2 data-icon="inline-start" aria-hidden="true" />
+                      Eliminar orden
+                    </Button>
+                  </div>
                 )}
               </CardHeader>
 
@@ -443,6 +525,9 @@ export default function Sales(): JSX.Element {
                             <TableHead className="h-9 px-4 text-right text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
                               Importe
                             </TableHead>
+                            <TableHead className="h-9 w-12 px-4">
+                              <span className="sr-only">Acciones</span>
+                            </TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -464,6 +549,19 @@ export default function Sales(): JSX.Element {
                                 <span className="block text-[11px] text-muted-foreground tabular-nums">
                                   {formatMoney(movement.currentPrice)} c/u
                                 </span>
+                              </TableCell>
+                              <TableCell className="px-4 py-3 text-right">
+                                <Button
+                                  variant="ghost"
+                                  size="icon-sm"
+                                  className="text-muted-foreground hover:text-destructive"
+                                  aria-label={`Eliminar ${movement.productName} de la orden`}
+                                  title="Eliminar movimiento"
+                                  onClick={() => requestDeleteMovement(movement)}
+                                  disabled={deleting}
+                                >
+                                  <Trash2 aria-hidden="true" />
+                                </Button>
                               </TableCell>
                             </TableRow>
                           ))}
@@ -595,6 +693,41 @@ export default function Sales(): JSX.Element {
           </div>
         </section>
       )}
+
+      <Dialog
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open && !deleting) setDeleteTarget(null)
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {deleteTarget?.type === 'order'
+                ? '¿Eliminar esta orden?'
+                : '¿Eliminar este movimiento?'}
+            </DialogTitle>
+            <DialogDescription>
+              {deleteTarget?.type === 'order'
+                ? `Se eliminará la orden ${deleteTarget.label} y todos sus movimientos. Las cantidades de los productos volverán al inventario y se restaurará su información de importación. Esta acción no se puede deshacer.`
+                : `Se eliminará ${deleteTarget?.label ?? 'este movimiento'} de la orden. La cantidad volverá al inventario, se restaurará su información de importación y se actualizará el total de la orden.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteTarget(null)} disabled={deleting}>
+              Cancelar
+            </Button>
+            <Button variant="destructive" onClick={confirmDelete} disabled={deleting}>
+              {deleting ? (
+                <Loader2 className="animate-spin" aria-hidden="true" />
+              ) : (
+                <Trash2 aria-hidden="true" />
+              )}
+              Eliminar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Layout>
   )
 }

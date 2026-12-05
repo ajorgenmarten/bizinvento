@@ -7,6 +7,8 @@ import {
   type MovementWithProduct
 } from '../repositories/sales'
 import GetMovementsOfOrderDto from '../dtos/sales/get-movements-of-order.dto'
+import DeleteOrderDto from '../dtos/sales/delete-order.dto'
+import DeleteMovementDto from '../dtos/sales/delete-movement.dto'
 
 @Controller('sales')
 export default class SalesController {
@@ -20,6 +22,16 @@ export default class SalesController {
   @OnInvoke('get-movements-of-order')
   getMovementsOfOrders(@Payload() payload: GetMovementsOfOrderDto): MovementWithProduct[] {
     return this.SalesService.getMovementsOfOrders(payload)
+  }
+
+  @OnInvoke('delete-order')
+  deleteOrder(@Payload() payload: DeleteOrderDto): void {
+    return this.SalesService.deleteOrder(payload)
+  }
+
+  @OnInvoke('delete-movement')
+  deleteMovement(@Payload() payload: DeleteMovementDto): void {
+    return this.SalesService.deleteMovement(payload)
   }
 
   @OnInvoke('stats')

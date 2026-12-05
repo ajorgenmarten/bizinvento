@@ -1,7 +1,10 @@
 import SQLite from '@/main/commons/services/db'
 import { Injectable } from 'electron-injector'
 import Order from '../types/classes/order'
-import { IMovement, IOrder } from '../types/interfaces'
+import Movement from '../types/classes/movement'
+import Product from '../types/classes/product'
+import ImportInformation from '../types/classes/import-information'
+import { IImportInformation, IMovement, IOrder, IProduct } from '../types/interfaces'
 
 export type GetOrdersReturnType = { results: IOrder[]; totalItems: number }
 
@@ -50,6 +53,126 @@ export default class SalesRepository {
        WHERE m.orderId = ?
        ORDER BY p.name ASC`
     ).all(id) as MovementWithProduct[]
+  }
+
+  getMovementById(id: string): Movement | null {
+    const movement = this.SQLite.prepare('SELECT * FROM Movement WHERE id = ?').get(
+      id
+    ) as IMovement | null
+
+    if (!movement) return null
+
+    return Movement.fromDatabase(movement)
+  }
+
+  getProductById(id: string): Product | null {
+    const product = this.SQLite.prepare('SELECT * FROM Product WHERE id = ?').get(
+      id
+    ) as IProduct | null
+
+    if (!product) return null
+
+    return Product.fromDatabase(product)
+  }
+
+  getImportInformationOfProduct(productId: string): ImportInformation[] {
+    const result = this.SQLite.prepare(
+      `SELECT * FROM ImportInformation
+       WHERE productId = ?
+       ORDER BY createdAt ASC`
+    ).all(productId) as IImportInformation[]
+
+    return result.map((importInformation) => ImportInformation.fromDatabase(importInformation))
+  }
+
+  getLastImportCostOfProduct(productId: string): number | null {
+    const result = this.SQLite.prepare(
+      `SELECT Movement.currentPrice as importCost FROM Movement
+       INNER JOIN 'Order' ON Movement.orderId = 'Order'.id
+       WHERE Movement.productId = ? AND 'Order'.type = 'import'
+       ORDER BY 'Order'.createdAt DESC
+       LIMIT 1`
+    ).get(productId) as { importCost: number } | undefined
+
+    return result ? result.importCost : null
+  }
+
+  deleteOrderTransaction(
+    orderId: string,
+    movementIds: string[],
+    products: Product[],
+    importInformations: ImportInformation[],
+    newImportInformations: ImportInformation[]
+  ): void {
+    const updateProductStatement = this.SQLite.prepare(
+      'UPDATE Product SET quantity = ?, updatedAt = ? WHERE id = ?'
+    )
+    const updateImportInformationStatement = this.SQLite.prepare(
+      'UPDATE ImportInformation SET quantity = ? WHERE id = ?'
+    )
+    const addImportInformationStatement = this.SQLite.prepare(
+      'INSERT INTO ImportInformation VALUES (@id, @productId, @cost, @quantity, @createdAt)'
+    )
+    const deleteOrderStatement = this.SQLite.prepare(`DELETE FROM 'Order' WHERE id = ?`)
+    const deleteMovementsStatement = movementIds.length
+      ? this.SQLite.prepare(
+          `DELETE FROM Movement WHERE id IN (${movementIds.map(() => '?').join(', ')})`
+        )
+      : null
+
+    const transaction = this.SQLite.transaction(() => {
+      products.forEach((product) =>
+        updateProductStatement.run(product.quantity, product.updatedAt, product.id)
+      )
+      importInformations.forEach((importInformation) =>
+        updateImportInformationStatement.run(importInformation.quantity, importInformation.id)
+      )
+      newImportInformations.forEach((importInformation) =>
+        addImportInformationStatement.run(importInformation.toObject())
+      )
+      if (deleteMovementsStatement) deleteMovementsStatement.run(...movementIds)
+      deleteOrderStatement.run(orderId)
+    })
+
+    transaction()
+  }
+
+  deleteMovementTransaction(
+    movementId: string,
+    order: Order,
+    products: Product[],
+    importInformations: ImportInformation[],
+    newImportInformations: ImportInformation[]
+  ): void {
+    const updateProductStatement = this.SQLite.prepare(
+      'UPDATE Product SET quantity = ?, updatedAt = ? WHERE id = ?'
+    )
+    const updateImportInformationStatement = this.SQLite.prepare(
+      'UPDATE ImportInformation SET quantity = ? WHERE id = ?'
+    )
+    const addImportInformationStatement = this.SQLite.prepare(
+      'INSERT INTO ImportInformation VALUES (@id, @productId, @cost, @quantity, @createdAt)'
+    )
+    const deleteMovementStatement = this.SQLite.prepare('DELETE FROM Movement WHERE id = ?')
+    const updateOrderStatement = this.SQLite.prepare(
+      `UPDATE 'Order' SET totalPrice = ? WHERE id = ?`
+    )
+
+    const transaction = this.SQLite.transaction(() => {
+      products.forEach((product) =>
+        updateProductStatement.run(product.quantity, product.updatedAt, product.id)
+      )
+      importInformations.forEach((importInformation) =>
+        updateImportInformationStatement.run(importInformation.quantity, importInformation.id)
+      )
+      newImportInformations.forEach((importInformation) =>
+        addImportInformationStatement.run(importInformation.toObject())
+      )
+      deleteMovementStatement.run(movementId)
+      updateOrderStatement.run(order.totalPrice, order.id)
+    })
+
+    transaction()
   }
 
   getStats(): GetSalesStatsReturnType {
