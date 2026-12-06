@@ -20,7 +20,9 @@ export default class SecureService {
   }
 
   ping(): 'expired' | 'active' {
-    const info = this.SecureAppRepository.getInfo() as SecureApp
+    let info = this.SecureAppRepository.getInfo() as SecureApp
+    if (info) return info.status
+    info = SecureApp.new()
     info.ping(new Date())
     this.SecureAppRepository.updateInfo(info)
     return info.status
