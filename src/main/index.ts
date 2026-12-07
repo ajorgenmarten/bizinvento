@@ -24,6 +24,7 @@ import BudgetMovementRepository from './app/repositories/budget-movement'
 import SalesController from './app/controllers/sales.controller'
 import SalesService from './app/services/sales.service'
 import SalesRepository from './app/repositories/sales'
+import BudgetMovementController from './app/controllers/budget.controller'
 
 function createWindow(): void {
   // Create the browser window.
@@ -97,7 +98,8 @@ app.whenReady().then(() => {
       WarehouseController,
       PosController,
       SettingsController,
-      SalesController
+      SalesController,
+      BudgetMovementController
     ]
   })
 

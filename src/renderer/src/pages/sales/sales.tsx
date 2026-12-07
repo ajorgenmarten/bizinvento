@@ -13,7 +13,8 @@ import {
   Search,
   ShoppingCart,
   Trash2,
-  TrendingUp
+  TrendingUp,
+  Wallet
 } from 'lucide-react'
 import Layout from '@renderer/components/common/layout'
 import { Badge } from '@renderer/components/ui/badge'
@@ -45,6 +46,7 @@ import {
 } from '@renderer/components/ui/table'
 import Pagination from '@renderer/components/ux/pagination'
 import InfoCard from '@renderer/pages/warehouse/components/info-card'
+import BudgetPanel from './components/budget-panel'
 import { cn } from '@renderer/lib/utils'
 import { formatMoney, formatMoneyExact, formatNumber } from '@renderer/lib/format'
 import { toast } from 'react-toastify'
@@ -115,7 +117,7 @@ function paymentLabel(type: PaymentType): string {
 }
 
 export default function Sales(): JSX.Element {
-  const [tab, setTab] = useState<'orders' | 'summary'>('orders')
+  const [tab, setTab] = useState<'orders' | 'summary' | 'budget'>('orders')
   const [orders, setOrders] = useState<OrdersResponse>({ results: [], totalItems: 0 })
   const [loadingOrders, setLoadingOrders] = useState(true)
   const [page, setPage] = useState(1)
@@ -289,7 +291,7 @@ export default function Sales(): JSX.Element {
       <div
         role="tablist"
         aria-label="Vistas de ventas"
-        className="grid w-full max-w-sm grid-cols-2 rounded-lg bg-muted p-1"
+        className="grid w-full max-w-md grid-cols-3 rounded-lg bg-muted p-1"
       >
         <button
           type="button"
@@ -324,6 +326,23 @@ export default function Sales(): JSX.Element {
         >
           <TrendingUp className="size-4" aria-hidden="true" />
           Resumen
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="sales-tab-budget"
+          aria-selected={tab === 'budget'}
+          aria-controls="sales-panel-budget"
+          onClick={() => setTab('budget')}
+          className={cn(
+            'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+            tab === 'budget'
+              ? 'bg-background text-foreground shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          )}
+        >
+          <Wallet className="size-4" aria-hidden="true" />
+          Presupuesto
         </button>
       </div>
 
@@ -583,7 +602,7 @@ export default function Sales(): JSX.Element {
             </Card>
           </div>
         </section>
-      ) : (
+      ) : tab === 'summary' ? (
         <section
           id="sales-panel-summary"
           role="tabpanel"
@@ -692,6 +711,8 @@ export default function Sales(): JSX.Element {
             </div>
           </div>
         </section>
+      ) : (
+        <BudgetPanel />
       )}
 
       <Dialog
