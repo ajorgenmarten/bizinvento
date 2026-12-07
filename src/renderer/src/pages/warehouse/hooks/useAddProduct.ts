@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form'
+import { useForm, type Resolver } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useEffect, useState } from 'react'
@@ -54,9 +54,10 @@ export const useAddProduct = () => {
   const { revenue } = useSettings()
   const { refresh } = useFilterProduct()
 
-
   const form = useForm<ProductFormData>({
-    resolver: zodResolver(productSchema),
+    // zod infiere los campos con `z.coerce` como `unknown` en la entrada,
+    // pero el formulario siempre los transforma al tipo de salida.
+    resolver: zodResolver(productSchema) as Resolver<ProductFormData>,
     defaultValues,
     mode: 'all'
   })
