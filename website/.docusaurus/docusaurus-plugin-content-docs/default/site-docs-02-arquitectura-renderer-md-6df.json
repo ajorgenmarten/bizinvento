@@ -1,0 +1,27 @@
+{
+  "id": "arquitectura/renderer",
+  "title": "Renderer",
+  "description": "Entrada y providers",
+  "source": "@site/../docs/02-arquitectura/renderer.md",
+  "sourceDirName": "02-arquitectura",
+  "slug": "/arquitectura/renderer",
+  "permalink": "/docs/arquitectura/renderer",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "title": "Renderer",
+    "sidebar_position": 3
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Proceso principal",
+    "permalink": "/docs/arquitectura/proceso-principal"
+  },
+  "next": {
+    "title": "API IPC",
+    "permalink": "/docs/arquitectura/ipc-api"
+  }
+}

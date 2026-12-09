@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/panel-principal",
+  "title": "Panel principal",
+  "description": "La ruta / muestra el panel de inicio de BizInvento.",
+  "source": "@site/../docs/03-funcionalidades/panel-principal.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/panel-principal",
+  "permalink": "/docs/funcionalidades/panel-principal",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "title": "Panel principal",
+    "sidebar_position": 3
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Seguridad con PIN",
+    "permalink": "/docs/funcionalidades/seguridad-pin"
+  },
+  "next": {
+    "title": "Almacén",
+    "permalink": "/docs/funcionalidades/almacen"
+  }
+}

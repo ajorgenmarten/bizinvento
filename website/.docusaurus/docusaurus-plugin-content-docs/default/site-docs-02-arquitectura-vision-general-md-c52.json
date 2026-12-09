@@ -1,0 +1,27 @@
+{
+  "id": "arquitectura/vision-general",
+  "title": "Visión general",
+  "description": "BizInvento sigue la arquitectura típica de Electron con tres procesos/contextos:",
+  "source": "@site/../docs/02-arquitectura/vision-general.md",
+  "sourceDirName": "02-arquitectura",
+  "slug": "/arquitectura/vision-general",
+  "permalink": "/docs/arquitectura/vision-general",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Visión general",
+    "sidebar_position": 1
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Configuración",
+    "permalink": "/docs/inicio/configuracion"
+  },
+  "next": {
+    "title": "Proceso principal",
+    "permalink": "/docs/arquitectura/proceso-principal"
+  }
+}

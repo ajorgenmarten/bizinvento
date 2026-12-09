@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/seguridad-pin",
+  "title": "Seguridad con PIN",
+  "description": "La aplicación permite proteger el acceso a los módulos con un PIN de 6 dígitos. Excepto Punto de venta, todos los módulos solicitan el PIN cuando el bloqueo está activo.",
+  "source": "@site/../docs/03-funcionalidades/seguridad-pin.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/seguridad-pin",
+  "permalink": "/docs/funcionalidades/seguridad-pin",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "title": "Seguridad con PIN",
+    "sidebar_position": 2
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Activación y licencia",
+    "permalink": "/docs/funcionalidades/activacion-licencia"
+  },
+  "next": {
+    "title": "Panel principal",
+    "permalink": "/docs/funcionalidades/panel-principal"
+  }
+}

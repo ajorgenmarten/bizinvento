@@ -1,0 +1,157 @@
+{
+  "/__docusaurus/debug-5ff": {
+    "__comp": "__comp---theme-debug-config-23-a-2ff",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/__docusaurus/debug/config-5ba": {
+    "__comp": "__comp---theme-debug-config-23-a-2ff",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/__docusaurus/debug/content-a2b": {
+    "__comp": "__comp---theme-debug-contentba-8-ce7",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    },
+    "__props": "__props---docusaurus-debug-content-3-c-0-be2"
+  },
+  "/__docusaurus/debug/globalData-c3c": {
+    "__comp": "__comp---theme-debug-global-dataede-0fa",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/__docusaurus/debug/metadata-156": {
+    "__comp": "__comp---theme-debug-site-metadata-68-e-3d4",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/__docusaurus/debug/registry-88c": {
+    "__comp": "__comp---theme-debug-registry-679-501",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/__docusaurus/debug/routes-000": {
+    "__comp": "__comp---theme-debug-routes-946-699",
+    "__context": {
+      "plugin": "plugin---docusaurus-debugb-38-ad3"
+    }
+  },
+  "/docs-6ef": {
+    "__comp": "__comp---theme-docs-root-5-e-9-0b6",
+    "__context": {
+      "plugin": "plugin---docsaba-d7c"
+    }
+  },
+  "/docs-534": {
+    "__comp": "__comp---theme-doc-version-roota-7-b-5de",
+    "__props": "__props---docs-005-788"
+  },
+  "/docs-efd": {
+    "__comp": "__comp---theme-doc-roota-94-67a"
+  },
+  "/docs/-e3e": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-608-670"
+  },
+  "/docs/arquitectura/ipc-api-fe5": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-arquitectura-ipc-apif-51-b7e"
+  },
+  "/docs/arquitectura/modelo-de-datos-152": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-arquitectura-modelo-de-datos-367-9ed"
+  },
+  "/docs/arquitectura/proceso-principal-2d2": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-arquitectura-proceso-principal-287-990"
+  },
+  "/docs/arquitectura/renderer-c04": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-arquitectura-renderer-6-df-29e"
+  },
+  "/docs/arquitectura/vision-general-6f4": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-arquitectura-vision-generalc-52-2cc"
+  },
+  "/docs/funcionalidades/activacion-licencia-c30": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-activacion-licencia-603-b14"
+  },
+  "/docs/funcionalidades/ajustes-f9d": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-ajustes-549-7ef"
+  },
+  "/docs/funcionalidades/almacen-432": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-almacenfec-7d6"
+  },
+  "/docs/funcionalidades/panel-principal-daf": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-panel-principald-98-edc"
+  },
+  "/docs/funcionalidades/presupuesto-a66": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-presupuesto-32-f-5bd"
+  },
+  "/docs/funcionalidades/punto-de-venta-06f": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-punto-de-venta-30-d-c26"
+  },
+  "/docs/funcionalidades/seguridad-pin-440": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-seguridad-pindab-4b6"
+  },
+  "/docs/funcionalidades/ventas-ca7": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-funcionalidades-ventas-6-ea-c65"
+  },
+  "/docs/inicio/compilacion-e2a": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-inicio-compilacion-651-672"
+  },
+  "/docs/inicio/configuracion-24f": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-inicio-configuracion-863-64a"
+  },
+  "/docs/inicio/desarrollo-440": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-inicio-desarrollof-85-e95"
+  },
+  "/docs/inicio/instalacion-801": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-inicio-instalacionda-8-0df"
+  },
+  "/docs/referencia/esquema-bd-a40": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-referencia-esquema-bd-1-f-4-a5c"
+  },
+  "/docs/referencia/glosario-c60": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-referencia-glosario-342-3df"
+  },
+  "/docs/referencia/reglas-de-negocio-016": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-referencia-reglas-de-negociof-0-a-7fe"
+  },
+  "/docs/referencia/roadmap-7ee": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-referencia-roadmap-7-b-4-b95"
+  },
+  "/docs/referencia/solucion-de-problemas-ab4": {
+    "__comp": "__comp---theme-doc-item-178-a40",
+    "content": "content---docs-referencia-solucion-de-problemasde-0-6e8"
+  },
+  "/-e5f": {
+    "__comp": "__comp---site-src-pages-index-tsx-1-df-d3e",
+    "__context": {
+      "plugin": "plugin---a-74-9d6"
+    },
+    "config": "config---5-e-9-4f3"
+  }
+}

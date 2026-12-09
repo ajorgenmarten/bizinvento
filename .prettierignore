@@ -1,5 +1,7 @@
 out
 dist
+website/.docusaurus
+website/build
 pnpm-lock.yaml
 LICENSE.md
 tsconfig.json

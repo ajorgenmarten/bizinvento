@@ -1,0 +1,27 @@
+{
+  "id": "referencia/glosario",
+  "title": "Glosario",
+  "description": "| Término                  | Significado                                                                     |",
+  "source": "@site/../docs/04-referencia/glosario.md",
+  "sourceDirName": "04-referencia",
+  "slug": "/referencia/glosario",
+  "permalink": "/docs/referencia/glosario",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 3,
+  "frontMatter": {
+    "title": "Glosario",
+    "sidebar_position": 3
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Reglas de negocio",
+    "permalink": "/docs/referencia/reglas-de-negocio"
+  },
+  "next": {
+    "title": "Solución de problemas",
+    "permalink": "/docs/referencia/solucion-de-problemas"
+  }
+}

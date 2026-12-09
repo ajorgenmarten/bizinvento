@@ -1,0 +1,27 @@
+{
+  "id": "referencia/reglas-de-negocio",
+  "title": "Reglas de negocio",
+  "description": "Este documento consolida las reglas implementadas en los servicios del proceso principal.",
+  "source": "@site/../docs/04-referencia/reglas-de-negocio.md",
+  "sourceDirName": "04-referencia",
+  "slug": "/referencia/reglas-de-negocio",
+  "permalink": "/docs/referencia/reglas-de-negocio",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "title": "Reglas de negocio",
+    "sidebar_position": 2
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Esquema de base de datos",
+    "permalink": "/docs/referencia/esquema-bd"
+  },
+  "next": {
+    "title": "Glosario",
+    "permalink": "/docs/referencia/glosario"
+  }
+}

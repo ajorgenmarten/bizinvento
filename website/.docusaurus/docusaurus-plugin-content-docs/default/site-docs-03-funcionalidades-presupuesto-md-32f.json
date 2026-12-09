@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/presupuesto",
+  "title": "Presupuesto de caja",
+  "description": "El presupuesto se gestiona desde la pestaña Presupuesto del módulo de Ventas. Los datos viven en la tabla BudgetMovement.",
+  "source": "@site/../docs/03-funcionalidades/presupuesto.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/presupuesto",
+  "permalink": "/docs/funcionalidades/presupuesto",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 7,
+  "frontMatter": {
+    "title": "Presupuesto de caja",
+    "sidebar_position": 7
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Ventas",
+    "permalink": "/docs/funcionalidades/ventas"
+  },
+  "next": {
+    "title": "Ajustes",
+    "permalink": "/docs/funcionalidades/ajustes"
+  }
+}

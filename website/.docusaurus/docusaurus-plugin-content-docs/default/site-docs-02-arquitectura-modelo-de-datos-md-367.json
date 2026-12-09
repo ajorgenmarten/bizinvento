@@ -1,0 +1,27 @@
+{
+  "id": "arquitectura/modelo-de-datos",
+  "title": "Modelo de datos",
+  "description": "La persistencia se basa en SQLite (better-sqlite3). Las tablas se crean con CREATE TABLE IF NOT EXISTS, por lo que no existe un sistema de migraciones versionadas.",
+  "source": "@site/../docs/02-arquitectura/modelo-de-datos.md",
+  "sourceDirName": "02-arquitectura",
+  "slug": "/arquitectura/modelo-de-datos",
+  "permalink": "/docs/arquitectura/modelo-de-datos",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "title": "Modelo de datos",
+    "sidebar_position": 5
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "API IPC",
+    "permalink": "/docs/arquitectura/ipc-api"
+  },
+  "next": {
+    "title": "Activación y licencia",
+    "permalink": "/docs/funcionalidades/activacion-licencia"
+  }
+}

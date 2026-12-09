@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/punto-de-venta",
+  "title": "Punto de venta (POS)",
+  "description": "Ruta: /pos",
+  "source": "@site/../docs/03-funcionalidades/punto-de-venta.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/punto-de-venta",
+  "permalink": "/docs/funcionalidades/punto-de-venta",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "title": "Punto de venta (POS)",
+    "sidebar_position": 5
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Almacén",
+    "permalink": "/docs/funcionalidades/almacen"
+  },
+  "next": {
+    "title": "Ventas",
+    "permalink": "/docs/funcionalidades/ventas"
+  }
+}

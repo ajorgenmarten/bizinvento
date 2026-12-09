@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkbizinvento)?self.webpackChunkbizinvento:self.webpackChunkbizinvento=[]).push([[235],{9590(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);

@@ -1,0 +1,27 @@
+{
+  "id": "referencia/solucion-de-problemas",
+  "title": "Solución de problemas",
+  "description": "La app no arranca y falla better-sqlite3 o bcrypt",
+  "source": "@site/../docs/04-referencia/solucion-de-problemas.md",
+  "sourceDirName": "04-referencia",
+  "slug": "/referencia/solucion-de-problemas",
+  "permalink": "/docs/referencia/solucion-de-problemas",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 4,
+  "frontMatter": {
+    "title": "Solución de problemas",
+    "sidebar_position": 4
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Glosario",
+    "permalink": "/docs/referencia/glosario"
+  },
+  "next": {
+    "title": "Roadmap",
+    "permalink": "/docs/referencia/roadmap"
+  }
+}

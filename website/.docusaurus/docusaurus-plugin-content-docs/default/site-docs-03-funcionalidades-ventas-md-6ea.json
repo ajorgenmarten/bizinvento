@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/ventas",
+  "title": "Ventas",
+  "description": "Ruta: /sales",
+  "source": "@site/../docs/03-funcionalidades/ventas.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/ventas",
+  "permalink": "/docs/funcionalidades/ventas",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 6,
+  "frontMatter": {
+    "title": "Ventas",
+    "sidebar_position": 6
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Punto de venta (POS)",
+    "permalink": "/docs/funcionalidades/punto-de-venta"
+  },
+  "next": {
+    "title": "Presupuesto de caja",
+    "permalink": "/docs/funcionalidades/presupuesto"
+  }
+}

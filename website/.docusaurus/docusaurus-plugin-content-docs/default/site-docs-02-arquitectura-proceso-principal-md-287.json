@@ -1,0 +1,27 @@
+{
+  "id": "arquitectura/proceso-principal",
+  "title": "Proceso principal",
+  "description": "Punto de entrada",
+  "source": "@site/../docs/02-arquitectura/proceso-principal.md",
+  "sourceDirName": "02-arquitectura",
+  "slug": "/arquitectura/proceso-principal",
+  "permalink": "/docs/arquitectura/proceso-principal",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 2,
+  "frontMatter": {
+    "title": "Proceso principal",
+    "sidebar_position": 2
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Visión general",
+    "permalink": "/docs/arquitectura/vision-general"
+  },
+  "next": {
+    "title": "Renderer",
+    "permalink": "/docs/arquitectura/renderer"
+  }
+}

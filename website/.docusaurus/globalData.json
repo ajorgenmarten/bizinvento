@@ -1,0 +1,143 @@
+{
+  "docusaurus-plugin-content-docs": {
+    "default": {
+      "path": "/docs",
+      "versions": [
+        {
+          "name": "current",
+          "label": "Next",
+          "isLast": true,
+          "path": "/docs",
+          "mainDocId": "README",
+          "docs": [
+            {
+              "id": "arquitectura/ipc-api",
+              "path": "/docs/arquitectura/ipc-api",
+              "sidebar": "docs"
+            },
+            {
+              "id": "arquitectura/modelo-de-datos",
+              "path": "/docs/arquitectura/modelo-de-datos",
+              "sidebar": "docs"
+            },
+            {
+              "id": "arquitectura/proceso-principal",
+              "path": "/docs/arquitectura/proceso-principal",
+              "sidebar": "docs"
+            },
+            {
+              "id": "arquitectura/renderer",
+              "path": "/docs/arquitectura/renderer",
+              "sidebar": "docs"
+            },
+            {
+              "id": "arquitectura/vision-general",
+              "path": "/docs/arquitectura/vision-general",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/activacion-licencia",
+              "path": "/docs/funcionalidades/activacion-licencia",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/ajustes",
+              "path": "/docs/funcionalidades/ajustes",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/almacen",
+              "path": "/docs/funcionalidades/almacen",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/panel-principal",
+              "path": "/docs/funcionalidades/panel-principal",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/presupuesto",
+              "path": "/docs/funcionalidades/presupuesto",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/punto-de-venta",
+              "path": "/docs/funcionalidades/punto-de-venta",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/seguridad-pin",
+              "path": "/docs/funcionalidades/seguridad-pin",
+              "sidebar": "docs"
+            },
+            {
+              "id": "funcionalidades/ventas",
+              "path": "/docs/funcionalidades/ventas",
+              "sidebar": "docs"
+            },
+            {
+              "id": "inicio/compilacion",
+              "path": "/docs/inicio/compilacion",
+              "sidebar": "docs"
+            },
+            {
+              "id": "inicio/configuracion",
+              "path": "/docs/inicio/configuracion",
+              "sidebar": "docs"
+            },
+            {
+              "id": "inicio/desarrollo",
+              "path": "/docs/inicio/desarrollo",
+              "sidebar": "docs"
+            },
+            {
+              "id": "inicio/instalacion",
+              "path": "/docs/inicio/instalacion",
+              "sidebar": "docs"
+            },
+            {
+              "id": "README",
+              "path": "/docs/",
+              "sidebar": "docs"
+            },
+            {
+              "id": "referencia/esquema-bd",
+              "path": "/docs/referencia/esquema-bd",
+              "sidebar": "docs"
+            },
+            {
+              "id": "referencia/glosario",
+              "path": "/docs/referencia/glosario",
+              "sidebar": "docs"
+            },
+            {
+              "id": "referencia/reglas-de-negocio",
+              "path": "/docs/referencia/reglas-de-negocio",
+              "sidebar": "docs"
+            },
+            {
+              "id": "referencia/roadmap",
+              "path": "/docs/referencia/roadmap",
+              "sidebar": "docs"
+            },
+            {
+              "id": "referencia/solucion-de-problemas",
+              "path": "/docs/referencia/solucion-de-problemas",
+              "sidebar": "docs"
+            }
+          ],
+          "draftIds": [],
+          "sidebars": {
+            "docs": {
+              "link": {
+                "path": "/docs/",
+                "label": "README"
+              }
+            }
+          }
+        }
+      ],
+      "breadcrumbs": true
+    }
+  }
+}

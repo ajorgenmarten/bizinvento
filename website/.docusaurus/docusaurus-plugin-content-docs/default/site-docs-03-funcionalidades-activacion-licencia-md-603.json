@@ -1,0 +1,27 @@
+{
+  "id": "funcionalidades/activacion-licencia",
+  "title": "Activación y licencia",
+  "description": "BizInvento requiere una licencia activa para acceder a los módulos. La licencia se gestiona con SecureService, SecureApp y la tabla SecureApp.",
+  "source": "@site/../docs/03-funcionalidades/activacion-licencia.md",
+  "sourceDirName": "03-funcionalidades",
+  "slug": "/funcionalidades/activacion-licencia",
+  "permalink": "/docs/funcionalidades/activacion-licencia",
+  "draft": false,
+  "unlisted": false,
+  "tags": [],
+  "version": "current",
+  "sidebarPosition": 1,
+  "frontMatter": {
+    "title": "Activación y licencia",
+    "sidebar_position": 1
+  },
+  "sidebar": "docs",
+  "previous": {
+    "title": "Modelo de datos",
+    "permalink": "/docs/arquitectura/modelo-de-datos"
+  },
+  "next": {
+    "title": "Seguridad con PIN",
+    "permalink": "/docs/funcionalidades/seguridad-pin"
+  }
+}
