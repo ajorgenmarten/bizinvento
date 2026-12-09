@@ -8,7 +8,11 @@ const SettingsContext = createContext<SettingsHookReturn>({
   revenue: 0,
   saved: true,
   theme: 'dark',
-  onSubmit: () => {}
+  onSubmit: () => {},
+  pinUnlocked: false,
+  verifyPin: async () => false,
+  lockSession: () => {},
+  settingsReady: false
 })
 
 // eslint-disable-next-line

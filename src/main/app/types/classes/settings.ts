@@ -40,6 +40,11 @@ export default class Settings implements ISettings {
     return true
   }
 
+  verifyPin(pin: string): boolean {
+    if (!this._lockPin) return true
+    return bcrypt.compareSync(pin, this._lockPin)
+  }
+
   setTheme(theme: 'dark' | 'light' | 'device'): void {
     this._theme = theme
   }

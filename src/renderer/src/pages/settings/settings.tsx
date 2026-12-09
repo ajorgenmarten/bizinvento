@@ -24,8 +24,10 @@ const themeLabels: Record<string, string> = {
 }
 
 export default function Settings(): JSX.Element {
-  const { theme, revenue, change, saved, onSubmit, isLocked } = useSettings()
-  const [showInputPin, setShowInputPin] = useState(isLocked)
+  const { theme, revenue, change, saved, onSubmit, isLocked, lockPin } = useSettings()
+  // null = follow the saved setting, true/false = explicit user choice in this session
+  const [pinPreference, setPinPreference] = useState<boolean | null>(null)
+  const showInputPin = pinPreference ?? isLocked
   const revenueRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
@@ -112,24 +114,35 @@ export default function Settings(): JSX.Element {
               </span>
               <div className="flex flex-col gap-1">
                 <CardTitle>Seguridad</CardTitle>
-                <CardDescription>Protege el acceso a la aplicación con un PIN.</CardDescription>
+                <CardDescription>
+                  Protege el acceso a los módulos de la aplicación con un PIN.
+                </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-4 rounded-xl border border-border/70 px-4 py-3">
               <div className="flex flex-col gap-0.5">
-                <Label htmlFor="app-lock">Bloqueo de la aplicación</Label>
+                <Label htmlFor="app-lock">Bloqueo por PIN</Label>
                 <p className="text-xs text-muted-foreground">
-                  Solicitar PIN al abrir o volver a la aplicación.
+                  Solicitar PIN para acceder a los módulos, excepto Punto de venta.
                 </p>
               </div>
               <Switch
                 id="app-lock"
                 checked={showInputPin}
                 onCheckedChange={(e) => {
-                  setShowInputPin(e)
-                  change('lockPin', null)
+                  setPinPreference(e)
+                  if (!e) {
+                    // disable pin
+                    change('lockPin', null)
+                  } else if (!isLocked) {
+                    // enabling for the first time: require a new pin
+                    change('lockPin', '')
+                  } else {
+                    // already locked on server: keep current pin unless user types a new one
+                    change('lockPin', undefined)
+                  }
                 }}
               />
             </div>
@@ -137,7 +150,9 @@ export default function Settings(): JSX.Element {
               <div className="flex animate-in flex-col gap-3 fade-in duration-200">
                 <Separator />
                 <div className="flex max-w-xs flex-col gap-2">
-                  <Label htmlFor="pin">PIN de seguridad</Label>
+                  <Label htmlFor="pin">
+                    {isLocked ? 'Nuevo PIN (opcional)' : 'PIN de seguridad'}
+                  </Label>
                   <Input
                     id="pin"
                     type="password"
@@ -147,11 +162,17 @@ export default function Settings(): JSX.Element {
                     placeholder="••••••"
                     className="tracking-[0.3em]"
                     aria-describedby="pin-help"
-                    onChange={(e) => change('lockPin', e.target.value)}
-                    required
+                    value={lockPin ?? ''}
+                    onChange={(e) => {
+                      const value = e.target.value.replace(/\D/g, '').slice(0, 6)
+                      change('lockPin', value === '' ? (isLocked ? undefined : '') : value)
+                    }}
+                    required={!isLocked}
                   />
                   <p id="pin-help" className="text-xs text-muted-foreground">
-                    Debe contener exactamente 6 dígitos.
+                    {isLocked
+                      ? 'Déjalo en blanco para mantener el PIN actual.'
+                      : 'Debe contener exactamente 6 dígitos.'}
                   </p>
                 </div>
               </div>

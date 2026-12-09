@@ -1,4 +1,4 @@
-import { IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Max, Min } from 'class-validator'
+import { IsIn, IsNotEmpty, IsNumber, IsOptional, IsString, Length, Max, Min } from 'class-validator'
 import { ISettings } from '../../types/interfaces'
 import { Transform } from 'class-transformer'
 
@@ -8,13 +8,17 @@ export default class SetSettingsDto {
   @Min(0)
   @Max(1000)
   revenue!: number
-  @IsString()
+
   @IsOptional()
   @Transform(({ value }) => {
-    if (value) return String(value)
-    return null
+    if (value === undefined || value === '') return undefined
+    if (value === null) return null
+    return String(value)
   })
-  lockPin!: string | null
+  @IsString()
+  @Length(6, 6)
+  lockPin?: string | null
+
   @IsString()
   @IsNotEmpty()
   @IsIn(['dark', 'device', 'light'])

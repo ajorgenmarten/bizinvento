@@ -10,6 +10,7 @@ import POS from './pages/pos/pos'
 import { FilterProductsProvider } from './pages/warehouse/contexts/filter-products'
 import Settings from './pages/settings/settings'
 import Sales from './pages/sales/sales'
+import PinGate from './components/common/pin-gate'
 
 export default function App(): JSX.Element {
   return (
@@ -36,7 +37,9 @@ export default function App(): JSX.Element {
             path="warehouse"
             element={
               <IsActive>
-                <Warehouse />
+                <PinGate>
+                  <Warehouse />
+                </PinGate>
               </IsActive>
             }
           />
@@ -54,7 +57,9 @@ export default function App(): JSX.Element {
             path="settings"
             element={
               <IsActive>
-                <Settings />
+                <PinGate>
+                  <Settings />
+                </PinGate>
               </IsActive>
             }
           />
@@ -62,7 +67,9 @@ export default function App(): JSX.Element {
             path="sales"
             element={
               <IsActive>
-                <Sales />
+                <PinGate>
+                  <Sales />
+                </PinGate>
               </IsActive>
             }
           />

@@ -25,10 +25,18 @@ export default class SettingsService {
 
   setSettings(data: SetSettingsDto): SetSettingsOutput {
     const settings = this.SettingsRepository.getSettings()
-    if (data.lockPin) settings.setPin(data.lockPin)
+
     if (data.lockPin === null) settings.setPin(null)
+    else if (data.lockPin) settings.setPin(data.lockPin)
+
     settings.setTheme(data.theme)
     settings.setRevenue(data.revenue)
     this.SettingsRepository.updateSettings(settings)
+  }
+
+  checkPin(pin: string): boolean {
+    const settings = this.SettingsRepository.getSettings()
+    if (!settings.lockPin) return true
+    return settings.verifyPin(pin)
   }
 }

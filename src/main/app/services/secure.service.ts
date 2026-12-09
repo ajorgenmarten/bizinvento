@@ -11,18 +11,16 @@ export default class SecureService {
   ) {}
 
   status(): 'expired' | 'active' {
-    this.ping()
-    let info = this.SecureAppRepository.getInfo()
-    if (info) return info.status
-    info = SecureApp.new()
-    this.SecureAppRepository.addInfo(info)
-    return info.status
+    return this.ping()
   }
 
   ping(): 'expired' | 'active' {
-    let info = this.SecureAppRepository.getInfo() as SecureApp
-    if (info) return info.status
-    info = SecureApp.new()
+    let info = this.SecureAppRepository.getInfo()
+    if (!info) {
+      info = SecureApp.new()
+      this.SecureAppRepository.addInfo(info)
+    }
+
     info.ping(new Date())
     this.SecureAppRepository.updateInfo(info)
     return info.status

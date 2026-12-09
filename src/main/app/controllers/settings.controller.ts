@@ -4,6 +4,7 @@ import SettingsService, {
   type GetSettingsOutput
 } from '../services/settings.service'
 import SetSettingsDto from '../dtos/settings/set-settings.dto'
+import CheckPinDto from '../dtos/settings/check-pin.dto'
 
 @Controller('settings')
 export default class SettingsController {
@@ -20,5 +21,7 @@ export default class SettingsController {
   }
 
   @OnInvoke('check-pin')
-  checkPin() {}
+  checkPin(@Payload() payload: CheckPinDto): boolean {
+    return this.SettingsService.checkPin(payload.pin)
+  }
 }
