@@ -87,7 +87,7 @@ Este documento consolida las reglas implementadas en los servicios del proceso p
 - PIN de exactamente 6 dígitos numéricos.
 - Se guarda con bcrypt (coste 12).
 - La verificación se hace en el main.
-- Todos los módulos excepto POS requieren PIN cuando está activo.
+- Almacén, Ventas y Ajustes requieren PIN cuando está activo. El Panel principal y el POS no lo requieren.
 - El desbloqueo dura la sesión de la aplicación.
 - No hay límite de intentos.
 

@@ -1,0 +1,12 @@
+{
+  "label": "Manual de usuario",
+  "position": 5,
+  "collapsible": true,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "title": "Manual de usuario",
+    "description": "Guía práctica para usar BizInvento en el día a día: inventario, ventas, caja y configuración.",
+    "slug": "/manual-usuario"
+  }
+}

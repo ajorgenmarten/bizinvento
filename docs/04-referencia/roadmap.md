@@ -19,7 +19,7 @@ Este documento resume el estado funcional y las mejoras pendientes detectadas en
 - Presupuesto de caja: entradas, salidas, saldo e historial.
 - Entrada automática a caja por ventas en efectivo.
 - Ajustes de tema y porcentaje de ganancia.
-- Seguridad con PIN de 6 dígitos (todos los módulos excepto POS).
+- Seguridad con PIN de 6 dígitos en Almacén, Ventas y Ajustes.
 - Activación de licencia con QR y clave de 6 caracteres.
 - Empaquetado para Windows, macOS y Linux.
 

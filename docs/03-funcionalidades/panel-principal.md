@@ -21,7 +21,7 @@ La ruta `/` muestra el panel de inicio de BizInvento.
 
 ## Protecciones
 
-El panel requiere licencia activa y, si está configurado, PIN. Consulta [Seguridad con PIN](./seguridad-pin.md).
+El panel requiere licencia activa y **no solicita PIN**. Los módulos de gestión (Almacén, Ventas y Ajustes) sí lo solicitan cuando el bloqueo está activo. Consulta [Seguridad con PIN](./seguridad-pin.md).
 
 ## Navegación
 

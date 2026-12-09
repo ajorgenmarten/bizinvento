@@ -24,7 +24,7 @@ sidebar_position: 3
 
 | Ruta          | Componente   | Protecciones                     |
 | ------------- | ------------ | -------------------------------- |
-| `/`           | `Home`       | Licencia activa + PIN            |
+| `/`           | `Home`       | Licencia activa (**sin PIN**)    |
 | `/activation` | `Activation` | Solo si la licencia está vencida |
 | `/warehouse`  | `Warehouse`  | Licencia activa + PIN            |
 | `/pos`        | `POS`        | Licencia activa (**sin PIN**)    |

@@ -31,6 +31,12 @@ const sections: Section[] = [
     title: 'Referencia',
     description: 'Esquema de base de datos, reglas de negocio, glosario y solución de problemas.',
     to: '/docs/referencia/esquema-bd'
+  },
+  {
+    title: 'Manual de usuario',
+    description:
+      'Guía paso a paso para el cliente final: almacén, punto de venta, ventas, caja y ajustes.',
+    to: '/docs/manual-usuario'
   }
 ]
 

@@ -45,4 +45,4 @@ $ pnpm docs:dev
 $ pnpm docs:build
 ```
 
-See `docs/README.md` for the full documentation index.
+See `docs/README.md` for the full documentation index. The `docs/05-manual-usuario/` section is a non-technical user manual for the end customer.

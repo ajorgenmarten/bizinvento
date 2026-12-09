@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Seguridad con PIN
 
-La aplicación permite proteger el acceso a los módulos con un PIN de 6 dígitos. Excepto **Punto de venta**, todos los módulos solicitan el PIN cuando el bloqueo está activo.
+La aplicación permite proteger el acceso a los módulos de gestión con un PIN de 6 dígitos. Cuando el bloqueo está activo, **Almacén**, **Ventas** y **Ajustes** solicitan el PIN. El **Panel principal** y el **Punto de venta** no lo solicitan.
 
 ## Configuración
 
@@ -36,7 +36,7 @@ La verificación se realiza en el **proceso principal** (Node.js):
 
 | Módulo          | Ruta          | ¿Requiere PIN?           |
 | --------------- | ------------- | ------------------------ |
-| Panel principal | `/`           | Sí                       |
+| Panel principal | `/`           | **No** (solo licencia)   |
 | Almacén         | `/warehouse`  | Sí                       |
 | Ventas          | `/sales`      | Sí                       |
 | Ajustes         | `/settings`   | Sí                       |

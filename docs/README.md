@@ -8,7 +8,9 @@ slug: /
 
 BizInvento es una aplicación de escritorio para la gestión de inventario, punto de venta, ventas y presupuesto de caja. Está construida con **Electron**, **React**, **TypeScript** y **SQLite**, y funciona sin conexión a internet.
 
-Esta carpeta contiene la documentación del proyecto en formato Markdown. Está pensada para poder publicarse con **Docusaurus**, **VitePress**, **MkDocs**, **Docsify** o cualquier herramienta que consuma Markdown. Cada documento incluye frontmatter (`title`, `sidebar_position`) para facilitar la generación de menús. El repositorio incluye un sitio Docusaurus en `website/` que consume directamente esta carpeta.
+Esta carpeta contiene la documentación del proyecto en formato Markdown. Las secciones **1 a 4** están dirigidas al equipo técnico; la sección **5** es el **manual de usuario** para el cliente final.
+
+La documentación está pensada para poder publicarse con **Docusaurus**, **VitePress**, **MkDocs**, **Docsify** o cualquier herramienta que consuma Markdown. Cada documento incluye frontmatter (`title`, `sidebar_position`) para facilitar la generación de menús. El repositorio incluye un sitio Docusaurus en `website/` que consume directamente esta carpeta.
 
 ## Contenido
 
@@ -45,6 +47,21 @@ Esta carpeta contiene la documentación del proyecto en formato Markdown. Está 
 - [Glosario](./04-referencia/glosario.md)
 - [Solución de problemas](./04-referencia/solucion-de-problemas.md)
 - [Roadmap](./04-referencia/roadmap.md)
+
+### 5. Manual de usuario
+
+Guía práctica para el cliente final, sin conocimientos técnicos:
+
+- [Bienvenido a BizInvento](./05-manual-usuario/README.md)
+- [Primeros pasos](./05-manual-usuario/01-primeros-pasos.md)
+- [Panel principal](./05-manual-usuario/02-panel-principal.md)
+- [Almacén](./05-manual-usuario/03-almacen.md)
+- [Punto de venta](./05-manual-usuario/04-punto-de-venta.md)
+- [Ventas](./05-manual-usuario/05-ventas.md)
+- [Presupuesto de caja](./05-manual-usuario/06-presupuesto.md)
+- [Ajustes](./05-manual-usuario/07-ajustes.md)
+- [Preguntas frecuentes](./05-manual-usuario/08-preguntas-frecuentes.md)
+- [Guía rápida diaria](./05-manual-usuario/09-guia-rapida.md)
 
 ## Stack tecnológico
 
