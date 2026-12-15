@@ -25,6 +25,9 @@ import SalesController from './app/controllers/sales.controller'
 import SalesService from './app/services/sales.service'
 import SalesRepository from './app/repositories/sales'
 import BudgetMovementController from './app/controllers/budget.controller'
+import ReportsController from './app/controllers/reports.controller'
+import ReportsService from './app/services/reports.service'
+import ReportsRepository from './app/repositories/reports'
 
 function createWindow(): void {
   // Create the browser window.
@@ -90,7 +93,9 @@ app.whenReady().then(() => {
       BudgetMovementService,
       BudgetMovementRepository,
       SalesService,
-      SalesRepository
+      SalesRepository,
+      ReportsService,
+      ReportsRepository
     ],
     controllers: [
       AppController,
@@ -99,7 +104,8 @@ app.whenReady().then(() => {
       PosController,
       SettingsController,
       SalesController,
-      BudgetMovementController
+      BudgetMovementController,
+      ReportsController
     ]
   })
 

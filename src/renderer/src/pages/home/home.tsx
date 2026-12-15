@@ -1,5 +1,6 @@
 import { Package, ScanLine, Settings, TrendingUp } from 'lucide-react'
 import { JSX, useEffect } from 'react'
+import pkg from '../../../../../package.json'
 import MenuItem from './components/menu-item'
 import AppHeader from '@renderer/components/common/app-header'
 
@@ -88,7 +89,7 @@ export default function Home(): JSX.Element {
             <span className="size-1.5 rounded-full bg-brand" />
             Todo listo
           </span>
-          <span>BizInvento · v1.0.0</span>
+          <span>BizInvento · v{pkg.version}</span>
         </footer>
       </main>
     </div>

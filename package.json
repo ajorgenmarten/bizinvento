@@ -1,10 +1,9 @@
 {
   "name": "bizinvento",
-  "version": "1.0.0",
-  "description": "An Electron application with React and TypeScript",
+  "version": "1.1.0",
+  "description": "Aplicación de escritorio para la gestión de inventario y ventas de BizInvento",
   "main": "./out/main/index.js",
-  "author": "example.com",
-  "homepage": "https://electron-vite.org",
+  "author": "BizInvento",
   "scripts": {
     "format": "prettier --write .",
     "lint": "eslint --cache .",
@@ -39,7 +38,7 @@
     "clsx": "^2.1.1",
     "cn": "^0.4.0",
     "crypto-js": "^4.2.0",
-    "electron-injector": "^1.1.8",
+    "electron-injector": "^1.1.9",
     "electron-updater": "^6.3.9",
     "lucide-react": "^1.31.0",
     "react-hook-form": "^7.86.0",
@@ -84,11 +83,5 @@
     "react-dom": "^19.2.1",
     "typescript": "^5.9.3",
     "vite": "^7.2.6"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "electron",
-      "esbuild"
-    ]
   }
 }

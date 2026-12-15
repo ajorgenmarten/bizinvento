@@ -7,6 +7,7 @@ import {
   CircleDollarSign,
   ClipboardList,
   CreditCard,
+  FileBarChart,
   Loader2,
   Package,
   ReceiptText,
@@ -47,6 +48,7 @@ import {
 import Pagination from '@renderer/components/ux/pagination'
 import InfoCard from '@renderer/pages/warehouse/components/info-card'
 import BudgetPanel from './components/budget-panel'
+import ReportsPanel from './components/reports-panel'
 import { cn } from '@renderer/lib/utils'
 import { formatMoney, formatMoneyExact, formatNumber } from '@renderer/lib/format'
 import { toast } from 'react-toastify'
@@ -117,7 +119,7 @@ function paymentLabel(type: PaymentType): string {
 }
 
 export default function Sales(): JSX.Element {
-  const [tab, setTab] = useState<'orders' | 'summary' | 'budget'>('orders')
+  const [tab, setTab] = useState<'orders' | 'summary' | 'budget' | 'reports'>('orders')
   const [orders, setOrders] = useState<OrdersResponse>({ results: [], totalItems: 0 })
   const [loadingOrders, setLoadingOrders] = useState(true)
   const [page, setPage] = useState(1)
@@ -291,7 +293,7 @@ export default function Sales(): JSX.Element {
       <div
         role="tablist"
         aria-label="Vistas de ventas"
-        className="grid w-full max-w-md grid-cols-3 rounded-lg bg-muted p-1"
+        className="grid w-full max-w-lg grid-cols-4 rounded-lg bg-muted p-1"
       >
         <button
           type="button"
@@ -343,6 +345,23 @@ export default function Sales(): JSX.Element {
         >
           <Wallet className="size-4" aria-hidden="true" />
           Presupuesto
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="sales-tab-reports"
+          aria-selected={tab === 'reports'}
+          aria-controls="sales-panel-reports"
+          onClick={() => setTab('reports')}
+          className={cn(
+            'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+            tab === 'reports'
+              ? 'bg-background text-foreground shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
+          )}
+        >
+          <FileBarChart className="size-4" aria-hidden="true" />
+          Informes
         </button>
       </div>
 
@@ -711,8 +730,10 @@ export default function Sales(): JSX.Element {
             </div>
           </div>
         </section>
-      ) : (
+      ) : tab === 'budget' ? (
         <BudgetPanel />
+      ) : (
+        <ReportsPanel />
       )}
 
       <Dialog

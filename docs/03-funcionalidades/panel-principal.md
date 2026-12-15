@@ -17,7 +17,7 @@ La ruta `/` muestra el panel de inicio de BizInvento.
   - Almacén: inventario y stock.
   - Ajustes: configuración del sistema.
 - **Cabecera** con navegación y estado de licencia.
-- **Pie** con versión de la aplicación (`v1.0.0`).
+- **Pie** con versión de la aplicación (`v1.1.0`).
 
 ## Protecciones
 

@@ -96,6 +96,17 @@ Notas:
 - `page` en `sales:orders` empieza en **0** y el tamaño de página es 20.
 - Solo se pueden eliminar órdenes/movimientos de tipo `export`.
 
+## Informes (`reports`)
+
+| Canal         | Tipo   | Payload                          | Respuesta    |
+| ------------- | ------ | -------------------------------- | ------------ |
+| `reports:get` | invoke | `{ report, from?, to? }`         | `ReportData` |
+
+Notas:
+
+- `report` ∈ `daily-sales`, `product-sales`, `period-sales`, `inventory-valuation`, `inventory-movements`.
+- `from` y `to` son fechas ISO (`YYYY-MM-DD`) opcionales; filtran `Order.createdAt`.
+
 ## Presupuesto (`budget`)
 
 | Canal              | Tipo   | Payload                                         | Respuesta                                        |

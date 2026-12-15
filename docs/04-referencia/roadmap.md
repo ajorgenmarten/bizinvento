@@ -31,7 +31,7 @@ Este documento resume el estado funcional y las mejoras pendientes detectadas en
 - Movimientos de dinero más detallados (ingresos, retiros, ajustes).
 - Reverso del movimiento de caja al eliminar una venta en efectivo.
 - Eliminación/edición de movimientos de presupuesto.
-- Reportes exportables (CSV/PDF).
+- Reportes exportables (CSV).
 - Impresión o envío de recibos.
 - Descuentos, impuestos y clientes.
 

@@ -43,7 +43,7 @@ El resultado queda en `website/build`. Consulta [Sitio de documentación](../REA
 
 La configuración de empaquetado está en `electron-builder.yml`:
 
-- `appId`: `com.electron.app` (pendiente de personalizar).
+- `appId`: `com.bizinvento.app`.
 - `productName`: `bizinvento`.
 - Recursos en `build/` (iconos, entitlements de macOS).
 - `resources/**` se desempaqueta del ASAR.
@@ -51,21 +51,13 @@ La configuración de empaquetado está en `electron-builder.yml`:
 
 ## Actualizaciones
 
-`electron-updater` está instalado y `publish` apunta a una URL genérica de ejemplo:
-
-```yaml
-publish:
-  provider: generic
-  url: https://example.com/auto-updates
-```
-
-Antes de distribuir, cambia esa URL por la del servidor real de actualizaciones y configura la firma de código si aplica.
+`electron-updater` está instalado, pero la sección `publish` está desactivada porque todavía no existe un endpoint real de actualizaciones. Cuando se disponga de uno, añade la configuración correspondiente en `electron-builder.yml` y configura la firma de código si aplica.
 
 ## Notas por plataforma
 
 - **Windows:** el instalador usa NSIS y crea acceso directo en el escritorio.
 - **macOS:** `notarize: false`; para distribución pública se debe configurar notarización.
-- **Linux:** se generan AppImage, snap y deb. El mantenedor y la categoría son valores de ejemplo.
+- **Linux:** se generan AppImage, snap y deb. El mantenedor es `BizInvento` y la categoría es `Utility`.
 
 ## Icono y marca
 

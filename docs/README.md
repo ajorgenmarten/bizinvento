@@ -99,6 +99,6 @@ Para publicar el sitio, ajusta `url`, `baseUrl`, `organizationName` y `projectNa
 
 ## Estado del proyecto
 
-- Versión de la aplicación: **1.0.0**
-- Autor registrado en `package.json`: `example.com` (pendiente de personalizar).
+- Versión de la aplicación: **1.1.0**
+- Autor registrado en `package.json`: `BizInvento`.
 - Licencia: no definida en el repositorio.

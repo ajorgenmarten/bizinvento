@@ -48,8 +48,8 @@ importers:
         specifier: ^4.2.0
         version: 4.2.0
       electron-injector:
-        specifier: ^1.1.8
-        version: 1.1.8(class-transformer@0.5.1)(class-validator@0.15.1)(electron@39.8.10(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
+        specifier: ^1.1.9
+        version: 1.1.9(class-transformer@0.5.1)(class-validator@0.15.1)(electron@39.8.10(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1)
       electron-updater:
         specifier: ^6.3.9
         version: 6.8.9(supports-color@8.1.1)
@@ -4167,8 +4167,8 @@ packages:
     engines: {node: '>=14.0.0'}
     hasBin: true
 
-  electron-injector@1.1.8:
-    resolution: {integrity: sha512-gijER0dBObA65f5XCrv9cpYFVZD23w3B7wtj0ERD+tWqYWbzBL1S8FltIPmCW6/8lJYFQPWcLi9rYXhsM+w5Ww==}
+  electron-injector@1.1.9:
+    resolution: {integrity: sha512-2/bx5RF3vx8y+IHzLeHN2UeinCogrBZLIYbxITXXCN4S+9Bb5GfffEWE+AJ+QbhN8I9NuHrqaW5bRE00w/6ixg==}
     peerDependencies:
       class-transformer: ^0.5.1
       class-validator: ^0.14.3
@@ -13421,7 +13421,7 @@ snapshots:
       - electron-builder-squirrel-windows
       - supports-color
 
-  electron-injector@1.1.8(class-transformer@0.5.1)(class-validator@0.15.1)(electron@39.8.10(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1):
+  electron-injector@1.1.9(class-transformer@0.5.1)(class-validator@0.15.1)(electron@39.8.10(supports-color@8.1.1))(rxjs@7.8.2)(supports-color@8.1.1):
     dependencies:
       class-transformer: 0.5.1
       class-validator: 0.15.1
